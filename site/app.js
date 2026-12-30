@@ -382,7 +382,7 @@ $('#export').addEventListener('click', () => {
 // ───────────────────────── terminal animation ─────────────────────────
 
 const TERM = [
-  ['cmd', 'node bin/vsx-origin.js'],
+  ['cmd', 'npx vsx-origin'],
   ['out', ''],
   ['red', 'NO LINK FOUND, WITH FURTHER SIGNALS  acxme.toolkit'],
   ['out', '  Namespace:              acxme (not verified)'],

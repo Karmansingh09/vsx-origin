@@ -22,18 +22,19 @@ paste the output. The list
 stays in your tab; lookups go straight from your browser to `open-vsx.org` and
 `github.com`.
 
-**From the command line.** Needs Node 18 or newer and nothing else.
+**From the command line.** Needs Node 18 or newer and nothing else. There is
+nothing to install or clone:
 
 ```sh
-git clone https://github.com/Karmansingh09/vsx-origin
-cd vsx-origin
-
-node bin/vsx-origin.js                         # find every editor on this machine and check it
-node bin/vsx-origin.js --demo                  # try it on a few well-known extensions
-node bin/vsx-origin.js redhat.java some.other-extension --all
-node bin/vsx-origin.js --json > report.json
-cursor --list-extensions | node bin/vsx-origin.js -
+npx vsx-origin                         # find every editor on this machine and check it
+npx vsx-origin --demo                  # try it on a few well-known extensions
+npx vsx-origin redhat.java some.other-extension --all
+npx vsx-origin --json > report.json
+cursor --list-extensions | npx vsx-origin -
 ```
+
+The package is [vsx-origin on npm](https://www.npmjs.com/package/vsx-origin).
+From a clone of this repository, `node bin/vsx-origin.js` does the same.
 
 The command exits with status `2` when anything is on the blocklist or flagged
 for a closer look, so it can gate a build or a machine check.
