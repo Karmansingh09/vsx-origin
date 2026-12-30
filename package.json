@@ -1,0 +1,15 @@
+{
+  "name": "vsx-origin",
+  "version": "0.1.0",
+  "description": "Check whether the Open VSX extensions you have installed were uploaded by someone connected to the source they claim.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "vsx-origin": "bin/vsx-origin.js" },
+  "files": ["bin", "site/lib", "site/data/blocklist.json"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 4173 --directory site",
+    "update-blocklist": "node scripts/update-blocklist.mjs"
+  }
+}
