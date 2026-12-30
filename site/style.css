@@ -579,3 +579,6 @@ h1.is-split em::after { animation-delay: 1.15s; }
   .legend .stamp, .steps .step-no { opacity: 1; transform: none; }
   .section-head::after, .steps::before { transform: scaleX(1); }
 }
+
+/* The one-line command in the command-line section keeps the dark panel look. */
+.cli-copy .cmd-solo code { background: none; border: 0; border-radius: 0; padding: 13px 14px; font-size: 13px; color: var(--panel-ink); }
