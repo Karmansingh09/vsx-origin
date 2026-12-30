@@ -4,12 +4,43 @@
   "description": "Check whether the Open VSX extensions you have installed were uploaded by someone connected to the source they claim.",
   "type": "module",
   "license": "MIT",
-  "bin": { "vsx-origin": "bin/vsx-origin.js" },
-  "files": ["bin", "site/lib", "site/data/blocklist.json"],
-  "engines": { "node": ">=18" },
+  "bin": {
+    "vsx-origin": "bin/vsx-origin.js"
+  },
+  "files": [
+    "bin",
+    "site/lib",
+    "site/data/blocklist.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "node --test",
     "serve": "python3 -m http.server 4173 --directory site",
     "update-blocklist": "node scripts/update-blocklist.mjs"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Karmansingh09/vsx-origin.git"
+  },
+  "homepage": "https://karmansingh09.github.io/vsx-origin/",
+  "bugs": {
+    "url": "https://github.com/Karmansingh09/vsx-origin/issues"
+  },
+  "author": "Karman Singh",
+  "keywords": [
+    "open-vsx",
+    "openvsx",
+    "vscode",
+    "cursor",
+    "windsurf",
+    "vscodium",
+    "extensions",
+    "supply-chain",
+    "security",
+    "typosquatting"
+  ]
 }
