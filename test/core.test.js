@@ -237,3 +237,34 @@ test('summarise counts every status', () => {
   assert.equal(c.review, 1);
   assert.equal(c.blocked, 0);
 });
+
+// ---- editor discovery ------------------------------------------------------
+
+import { mkdtemp, mkdir, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { findEditors, parseFolderName } from '../bin/editors.js';
+
+test('parseFolderName splits ID from version and platform suffix', () => {
+  assert.deepEqual(parseFolderName('acme.toolkit-1.2.3'), { id: 'acme.toolkit', version: '1.2.3' });
+  assert.deepEqual(parseFolderName('acme.tool-kit-0.9.1-linux-x64'), { id: 'acme.tool-kit', version: '0.9.1' });
+  assert.equal(parseFolderName('.obsolete'), null);
+});
+
+test('findEditors reads extensions.json, falls back to folder names, skips missing editors', async () => {
+  const home = await mkdtemp(join(tmpdir(), 'vsx-origin-'));
+  await mkdir(join(home, '.cursor/extensions'), { recursive: true });
+  await writeFile(join(home, '.cursor/extensions/extensions.json'), JSON.stringify([
+    { identifier: { id: 'acme.toolkit' }, version: '1.2.3' },
+    { identifier: { id: 'not an id' }, version: '1' },
+  ]));
+  await mkdir(join(home, '.vscode-oss/extensions/northwind.sql-tools-2.0.0'), { recursive: true });
+  await mkdir(join(home, '.vscode/extensions'), { recursive: true });
+
+  const found = await findEditors(home);
+  const by = Object.fromEntries(found.map((e) => [e.editor, e.extensions]));
+  assert.deepEqual(by.Cursor, [{ id: 'acme.toolkit', version: '1.2.3' }]);
+  assert.deepEqual(by.VSCodium, [{ id: 'northwind.sql-tools', version: '2.0.0' }]);
+  assert.deepEqual(by['VS Code'], []);
+  assert.ok(!('Windsurf' in by));
+});
