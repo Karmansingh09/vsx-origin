@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VSX Origin: who uploaded that extension?</title>
+  <meta name="description" content="Paste your Cursor, Windsurf or VSCodium extension list and see whether each Open VSX listing was uploaded by someone connected to the source it claims.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://open-vsx.org https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preload" href="fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317160f'/%3E%3Cpath d='M8 9h16M8 16h9M8 23h16' stroke='%23f1ede4' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='16' r='2.6' fill='%23c8401f'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#check">Skip to the checker</a>
+
+  <header class="top">
+    <a class="mark" href="#" aria-label="VSX Origin, home">
+      <span class="mark-vsx">vsx</span><span class="mark-origin">origin</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#check">Check</a>
+      <a href="#method">Method</a>
+      <a href="#cli">Command line</a>
+      <a href="#limits">Limits</a>
+    </nav>
+  </header>
+
+  <div class="tape" aria-hidden="true">
+    <div class="tape-run" id="tape"></div>
+  </div>
+
+  <main>
+    <!-- ───────────────────────────── hero ───────────────────────────── -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">Open VSX &middot; Cursor &middot; Windsurf &middot; VSCodium &middot; Kiro</p>
+        <h1 class="reveal">Who <em>actually</em> uploaded that extension?</h1>
+        <p class="lede reveal">
+          Every Open VSX listing names the source code it was built from. Nothing stops an
+          unrelated account from naming someone else's. Paste your extension list and see,
+          for each one, whether the uploader has any visible connection to the code it claims.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-solid" href="#check">Check my extensions</a>
+          <a class="btn btn-line" href="#method">How it decides</a>
+        </div>
+        <p class="hero-note reveal">Runs in your browser. Your list is never uploaded.</p>
+      </div>
+
+      <figure class="exhibit reveal" id="exhibit" aria-label="Illustration of how a listing is traced">
+        <figcaption class="exhibit-head">
+          <span>Exhibit</span>
+          <span class="exhibit-count" id="exhibit-count">1 / 3</span>
+        </figcaption>
+
+        <div class="node" data-n="1">
+          <span class="node-k">Listing</span>
+          <span class="node-v" id="ex-listing">acme.toolkit</span>
+          <span class="node-s" id="ex-listing-s">namespace not verified</span>
+        </div>
+        <div class="wire" data-w="1"><i></i><span id="ex-w1">uploaded by</span></div>
+        <div class="node" data-n="2">
+          <span class="node-k">Account</span>
+          <span class="node-v" id="ex-uploader">acme-dev</span>
+          <span class="node-s" id="ex-uploader-s">GitHub account since 2019</span>
+        </div>
+        <div class="wire" data-w="2"><i></i><span id="ex-w2">owns the repository</span></div>
+        <div class="node" data-n="3">
+          <span class="node-k">Claimed source</span>
+          <span class="node-v" id="ex-source">acme-dev/toolkit</span>
+          <span class="node-s" id="ex-source-s">repository created 2020</span>
+        </div>
+
+        <div class="exhibit-foot">
+          <span class="stamp" id="ex-stamp">Linked</span>
+          <span class="exhibit-fine">Illustration with invented names.</span>
+        </div>
+      </figure>
+    </section>
+
+    <!-- ──────────────────────────── checker ─────────────────────────── -->
+    <section class="section" id="check">
+      <header class="section-head reveal">
+        <span class="section-no">01</span>
+        <h2>Check your extensions</h2>
+      </header>
+
+      <div class="docket reveal">
+        <div class="docket-side">
+          <h3>Get the list</h3>
+          <p>Run this in a terminal. It prints the ID of every extension your editor has installed.</p>
+          <div class="tabs" role="tablist" aria-label="Editor">
+            <button role="tab" class="tab is-on" data-cmd="cursor" aria-selected="true">Cursor</button>
+            <button role="tab" class="tab" data-cmd="windsurf" aria-selected="false">Windsurf</button>
+            <button role="tab" class="tab" data-cmd="codium" aria-selected="false">VSCodium</button>
+            <button role="tab" class="tab" data-cmd="kiro" aria-selected="false">Kiro</button>
+          </div>
+          <div class="cmd">
+            <code id="cmd-text">cursor --list-extensions --show-versions</code>
+            <button class="copy" id="cmd-copy" type="button">Copy</button>
+          </div>
+
+          <details class="token">
+            <summary>Checking a long list?</summary>
+            <p>
+              GitHub allows 60 anonymous lookups an hour. Most lists stay under that, because
+              only listings with an unverified namespace and someone else's repository need one.
+              A token with no permissions selected raises the limit to 5,000.
+            </p>
+            <label class="field">
+              <span>GitHub token (optional)</span>
+              <input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+            </label>
+            <p class="fine">Kept in this tab's memory only and sent to api.github.com, nowhere else.</p>
+          </details>
+        </div>
+
+        <div class="docket-main">
+          <label class="paste-label" for="paste">
+            <span>Paste it here</span>
+            <span class="paste-count" id="paste-count">0 extensions</span>
+          </label>
+          <textarea id="paste" spellcheck="false" autocapitalize="off" autocomplete="off"
+            placeholder="publisher.extension-name@1.2.3&#10;another.extension&#10;…"></textarea>
+          <div class="docket-actions">
+            <button class="btn btn-solid" id="run" type="button" disabled>Check</button>
+            <button class="btn btn-text" id="sample" type="button">Use an example list</button>
+            <span class="status-line" id="status-line" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="results" id="results" hidden>
+        <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+        <div class="tally" id="tally" role="group" aria-label="Filter results"></div>
+        <ol class="rows" id="rows"></ol>
+        <div class="results-foot" id="results-foot" hidden>
+          <button class="btn btn-line btn-small" id="export" type="button">Download results as JSON</button>
+          <p class="fine">
+            These are dated facts from public listing data, read <span id="read-at"></span>.
+            No extension package was opened, and none of this describes what an extension does.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────── method ──────────────────────────── -->
+    <section class="section" id="method">
+      <header class="section-head reveal">
+        <span class="section-no">02</span>
+        <h2>How it decides</h2>
+      </header>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-no">a</span>
+          <h3>Is the ID on the registry's blocklist?</h3>
+          <p>Open VSX publishes the IDs it has blocked, without dates. A daily job records when each ID joined or left that list, so the answer comes with a date.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-no">b</span>
+          <h3>Who uploaded it, and under which namespace?</h3>
+          <p>The registry records the account behind every upload and whether the namespace owner has been verified. A verified namespace ends the check.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-no">c</span>
+          <h3>Does the uploader connect to the claimed source?</h3>
+          <p>A link exists when the repository belongs to the namespace or the uploader, when the uploader has commits in it, or when the release came through trusted publishing.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-no">d</span>
+          <h3>If there is no link, what else is true?</h3>
+          <p>A single upload from a days-old account, a namespace a letter or two away from the real owner, or a namesake already on the blocklist. Each is shown as a fact.</p>
+        </li>
+      </ol>
+
+      <div class="legend reveal">
+        <h3>What each result means</h3>
+        <dl>
+          <div><dt><span class="stamp s-verified">Verified</span></dt><dd>Open VSX has verified who owns the namespace.</dd></div>
+          <div><dt><span class="stamp s-linked">Linked</span></dt><dd>Not verified, but the uploader is visibly connected to the claimed source.</dd></div>
+          <div><dt><span class="stamp s-nolink">No link found</span></dt><dd>The uploader neither owns nor has commits in the claimed source. Common for community republishes and forks.</dd></div>
+          <div><dt><span class="stamp s-review">Worth a look</span></dt><dd>No link, plus at least one of the unusual details above. Not a statement about what the extension does.</dd></div>
+          <div><dt><span class="stamp s-blocked">Blocklisted</span></dt><dd>The registry itself has blocked this ID.</dd></div>
+          <div><dt><span class="stamp s-unknown">Not assessed</span></dt><dd>No source named, a host this tool does not query, or a request limit was reached.</dd></div>
+          <div><dt><span class="stamp s-unlisted">Not on Open VSX</span></dt><dd>From another marketplace, built into the editor, or removed.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── cli ────────────────────────────── -->
+    <section class="section" id="cli">
+      <header class="section-head reveal">
+        <span class="section-no">03</span>
+        <h2>From the command line</h2>
+      </header>
+      <div class="cli reveal">
+        <div class="cli-copy">
+          <p>The same check as a single command, for scripts and for checking a team's machines. It exits with status 2 when anything is blocklisted or worth a look, so it can gate a build.</p>
+          <ul class="plain">
+            <li><code>--from cursor</code> reads the list from an editor</li>
+            <li><code>--json</code> prints every fact for other tools</li>
+            <li><code>--all</code> also lists the verified and linked ones</li>
+          </ul>
+        </div>
+        <div class="term" id="term" aria-label="Example terminal session">
+          <div class="term-bar"><i></i><i></i><i></i><span>terminal</span></div>
+          <pre class="term-body"><code id="term-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────── limits ──────────────────────────── -->
+    <section class="section" id="limits">
+      <header class="section-head reveal">
+        <span class="section-no">04</span>
+        <h2>What this cannot tell you</h2>
+      </header>
+      <ul class="limits">
+        <li class="reveal"><h3>It does not read code.</h3><p>Nothing here inspects an extension package. A linked uploader can still ship harmful code, and an unlinked one is usually a harmless republish.</p></li>
+        <li class="reveal"><h3>A link is easy to fake.</h3><p>One small merged commit, or a fork under the uploader's own name, is enough to count as linked. Treat that result as the absence of one warning sign.</p></li>
+        <li class="reveal"><h3>About a quarter cannot be assessed.</h3><p>Listings that name no repository, or one that is private, deleted or outside GitHub, have nothing to compare the uploader with.</p></li>
+        <li class="reveal"><h3>Open VSX only.</h3><p>The Microsoft marketplace and browser extension stores are not covered. An ID that is not on Open VSX is reported as such and nothing more.</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div>
+      <span class="mark"><span class="mark-vsx">vsx</span><span class="mark-origin">origin</span></span>
+      <p>An independent project, not affiliated with Open VSX or the Eclipse Foundation.</p>
+    </div>
+    <div>
+      <p>Results state what public listing data showed at the time of the check. If a result about your extension is wrong or out of date, open an issue on the project repository and it will be corrected.</p>
+      <p class="fine" id="blocklist-note"></p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
