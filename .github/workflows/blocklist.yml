@@ -1,0 +1,32 @@
+name: Update dated blocklist
+# Open VSX publishes its blocklist without dates. Once a day this records which
+# IDs joined or left it, so the checker can say "listed since ...".
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: blocklist
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/update-blocklist.mjs
+      - name: Commit if the list changed
+        run: |
+          if git diff --quiet -- site/data/blocklist.json; then
+            echo "no change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/blocklist.json
+          git commit -m "Update dated blocklist"
+          git push
