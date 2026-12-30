@@ -131,7 +131,11 @@ fetch('data/blocklist.json').then((r) => (r.ok ? r.json() : null)).then((data) =
 
 $$('.tab').forEach((tab) => tab.addEventListener('click', () => {
   $$('.tab').forEach((t) => { t.classList.toggle('is-on', t === tab); t.setAttribute('aria-selected', String(t === tab)); });
-  $('#cmd-text').textContent = `${tab.dataset.cmd} --list-extensions --show-versions`;
+  const code = $('#cmd-text');
+  code.textContent = tab.dataset.any ? code.dataset.any : `${tab.dataset.cmd} --list-extensions --show-versions`;
+  $('#cmd-hint').textContent = tab.dataset.any
+    ? 'Linux and macOS. It only lists folder names and downloads nothing. If it prints nothing, no editor with extensions was found: try the example list.'
+    : `If the terminal says "${tab.dataset.cmd}: command not found", that editor is not installed: use "Any editor" or the example list.`;
 }));
 $('#cmd-copy').addEventListener('click', async (e) => {
   const btn = e.currentTarget;
@@ -378,7 +382,7 @@ $('#export').addEventListener('click', () => {
 // ───────────────────────── terminal animation ─────────────────────────
 
 const TERM = [
-  ['cmd', 'vsx-origin --from cursor'],
+  ['cmd', 'node bin/vsx-origin.js'],
   ['out', ''],
   ['red', 'NO LINK FOUND, WITH FURTHER SIGNALS  acxme.toolkit'],
   ['out', '  Namespace:              acxme (not verified)'],

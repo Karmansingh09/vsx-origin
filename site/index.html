@@ -89,17 +89,20 @@
       <div class="docket reveal">
         <div class="docket-side">
           <h3>Get the list</h3>
-          <p>Run this in a terminal. It prints the ID of every extension your editor has installed.</p>
+          <p>Run this in a terminal. It prints the ID of every extension installed in any of these editors, whichever ones you have.</p>
           <div class="tabs" role="tablist" aria-label="Editor">
-            <button role="tab" class="tab is-on" data-cmd="cursor" aria-selected="true">Cursor</button>
+            <button role="tab" class="tab is-on" data-any="1" aria-selected="true">Any editor</button>
+            <button role="tab" class="tab" data-cmd="cursor" aria-selected="false">Cursor</button>
             <button role="tab" class="tab" data-cmd="windsurf" aria-selected="false">Windsurf</button>
             <button role="tab" class="tab" data-cmd="codium" aria-selected="false">VSCodium</button>
             <button role="tab" class="tab" data-cmd="kiro" aria-selected="false">Kiro</button>
+            <button role="tab" class="tab" data-cmd="code" aria-selected="false">VS Code</button>
           </div>
           <div class="cmd">
-            <code id="cmd-text">cursor --list-extensions --show-versions</code>
+            <code id="cmd-text" data-any="find ~/.cursor ~/.windsurf ~/.vscode-oss ~/.kiro ~/.vscode -mindepth 2 -maxdepth 2 -type d -path &quot;*/extensions/*&quot; -name &quot;[!.]*&quot; 2&gt;/dev/null | sed -E &quot;s|.*/||; s/-[0-9]+\.[0-9].*//&quot; | sort -u">find ~/.cursor ~/.windsurf ~/.vscode-oss ~/.kiro ~/.vscode -mindepth 2 -maxdepth 2 -type d -path "*/extensions/*" -name "[!.]*" 2&gt;/dev/null | sed -E "s|.*/||; s/-[0-9]+\.[0-9].*//" | sort -u</code>
             <button class="copy" id="cmd-copy" type="button">Copy</button>
           </div>
+          <p class="fine" id="cmd-hint">Linux and macOS. It only lists folder names and downloads nothing. If it prints nothing, no editor with extensions was found: try the example list.</p>
 
           <details class="token">
             <summary>Checking a long list?</summary>
@@ -199,7 +202,8 @@
         <div class="cli-copy">
           <p>The same check as a single command, for scripts and for checking a team's machines. It exits with status 2 when anything is blocklisted or worth a look, so it can gate a build.</p>
           <ul class="plain">
-            <li><code>--from cursor</code> reads the list from an editor</li>
+            <li>With no options it finds every editor on the machine and checks what is installed</li>
+            <li><code>--demo</code> runs it on a few well-known extensions</li>
             <li><code>--json</code> prints every fact for other tools</li>
             <li><code>--all</code> also lists the verified and linked ones</li>
           </ul>

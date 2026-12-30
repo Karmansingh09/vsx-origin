@@ -16,8 +16,9 @@ package, and it makes no claim about what an extension does.
 
 ## Use it
 
-**In the browser.** Open the site, run `cursor --list-extensions --show-versions`
-(or the same with `windsurf`, `codium`, `kiro`), and paste the output. The list
+**In the browser.** Open the site, copy the one-line command it shows (it lists
+the extensions of every supported editor you have), run it in a terminal and
+paste the output. The list
 stays in your tab; lookups go straight from your browser to `open-vsx.org` and
 `github.com`.
 
@@ -27,10 +28,11 @@ stays in your tab; lookups go straight from your browser to `open-vsx.org` and
 git clone https://github.com/Karmansingh09/vsx-origin
 cd vsx-origin
 
-node bin/vsx-origin.js --from cursor          # read the list from an editor
-cursor --list-extensions | node bin/vsx-origin.js -
+node bin/vsx-origin.js                         # find every editor on this machine and check it
+node bin/vsx-origin.js --demo                  # try it on a few well-known extensions
 node bin/vsx-origin.js redhat.java some.other-extension --all
-node bin/vsx-origin.js --from codium --json > report.json
+node bin/vsx-origin.js --json > report.json
+cursor --list-extensions | node bin/vsx-origin.js -
 ```
 
 The command exits with status `2` when anything is on the blocklist or flagged
